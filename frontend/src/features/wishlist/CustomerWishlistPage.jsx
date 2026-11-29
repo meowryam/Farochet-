@@ -30,7 +30,7 @@ export default function CustomerWishlistPage() {
       }}
       footerProps={{
         catalogueHref: "/catalogue",
-        customRequestHref: "/availability",
+        customRequestHref: "/customization/request",
         inquiryHref: "/inquiries",
         wishlistHref: "/wishlist",
       }}

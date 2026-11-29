@@ -3,7 +3,7 @@ import FarochetLogo from "../brand/FarochetLogo";
 import CrochetFlower from "../brand/CrochetFlower";
 import HeartIcon from "../ui/HeartIcon";
 
-export default function CustomerFooter({ catalogueHref = "/catalogue", customRequestHref = "/custom-request", inquiryHref = "/inquiries", wishlistHref = "/wishlist" }) {
+export default function CustomerFooter({ catalogueHref = "/catalogue", customRequestHref = "/customization/request", inquiryHref = "/inquiries", wishlistHref = "/wishlist" }) {
   return (
     <footer className="faro-footer">
       <div className="farochet-container faro-footer__grid">

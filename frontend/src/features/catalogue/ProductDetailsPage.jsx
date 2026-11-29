@@ -177,7 +177,7 @@ export default function ProductDetailsPage() {
       }}
       footerProps={{
         catalogueHref: "/catalogue",
-        customRequestHref: "/availability",
+        customRequestHref: "/customization/request",
         inquiryHref: "/availability",
         wishlistHref: "/wishlist",
       }}

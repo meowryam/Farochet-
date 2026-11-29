@@ -44,7 +44,7 @@ export default function CustomerCataloguePage() {
         { label: "Catalogue", href: "/catalogue" },
         { label: "My Orders", href: "/orders" },
       ], currentPath: "/catalogue", accountHref: "/customer", wishlistHref: "/wishlist" }}
-      footerProps={{ catalogueHref: "/catalogue", customRequestHref: "/availability", inquiryHref: "/inquiries", wishlistHref: "/wishlist" }}
+      footerProps={{ catalogueHref: "/catalogue", customRequestHref: "/customization/request", inquiryHref: "/inquiries", wishlistHref: "/wishlist" }}
     >
       <ContentContainer className="catalogue-public-page">
         <header className="catalogue-public-heading">
