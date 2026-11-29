@@ -1,6 +1,6 @@
 # Raazia — Customer Inquiry, Quotation, and Custom Order Management System
 
-D4 project workspace containing the approved product/architecture context, AI-agent instructions, implementation plan, ADRs, supporting references, Farochet UI Kit, and evidence templates. The Bootstrap scaffold and the Cycle 1 Product Catalogue Administration slice are present.
+D4 project workspace containing the approved product/architecture context, AI-agent instructions, implementation plan, ADRs, supporting references, Farochet UI Kit, evidence logs, and the full-stack application implementing all 20 vertical slices across Cycles 1–5.
 
 ## Project objective
 
@@ -44,18 +44,16 @@ Read these in order:
 
 The original plan draft is preserved at `docs/plan-history/plan-v00-original-draft.md` for history only. **Do not use its old contracts.** The active reconciled plan is root `plan.md`.
 
-## Bootstrap status
+## Implementation status
 
-The Bootstrap foundation is present in the working tree (not yet committed):
+All 20 vertical slices across Cycles 1–5 are implemented in `backend/` and `frontend/`:
 
-- `frontend/`: React 19 + Vite + JavaScript/JSX + React Router, with the Farochet UI Kit components, layouts, tokens and styles integrated under `frontend/src/`.
-- `backend/`: Express 5 REST API with Presentation, exactly nine Business Logic module folders, and a centralized Data Access/Repository layer.
-- Prisma 7 configuration and centralized Prisma Client behind the Repository. The Product model and its migration implement Cycle 1; other business models remain to be coordinated and added by their slice owners.
-- `GET /api/health` endpoint and a Bootstrap-only frontend page that calls it.
-- Raazia-only product list/create/read/update/archive endpoints and the `/admin/products` UI.
-- Backend lockfile and frontend lockfile committed-ready; both apps use ESM.
+- `frontend/`: React 19 + Vite + JavaScript/JSX + React Router, with the Farochet UI Kit components, layouts, tokens and styles integrated under `frontend/src/`, plus Vitest + React Testing Library component tests.
+- `backend/`: Express 5 REST API with Presentation (routes, controllers, centralized auth/role middleware), all nine Business Logic components (`product`, `availability`, `pricing`, `inquiry`, `customization`, `order`, `status`, `wishlist`, `sales-summary`), and one centralized Data Access Repository.
+- Prisma 7 configuration and centralized Prisma Client behind the Repository, with 15 SQL migrations under `backend/prisma/migrations/`.
+- `GET /api/health` endpoint and end-to-end Customer and Raazia (Admin) routes and views.
 
-The product slice uses a temporary development token assigned the approved `RAAZIA` role server-side. It is not a replacement for Member 2's Supabase Auth middleware. The backend template sets `NODE_ENV=development`; set `NODE_ENV=production` in production, where this mock is disabled, and never configure the development token there.
+> **Current verification boundary:** Backend Vitest + Supertest passes **229/229** across 15 test files, and the Vite production build passes (**117 modules**). Frontend Vitest passes **42/44** across 11 test files (2 known stale assertions in `AdminShell.test.jsx` expecting 5 admin links instead of 6 after `Sales Summary` was added). Reference image persistence currently uses `inMemoryImageStorage.js` rather than a live Supabase Storage bucket, and the later migrations (`20261123150000_delivery_management`, `20261125120000_order_changes_cancellation`, `20261129130000_member3_negotiation_and_decision_grants`) plus live end-to-end browser QA and formal human acceptance remain pending. See [`plan.md`](./plan.md) and [`FINAL_REPORT.md`](./FINAL_REPORT.md) for details.
 
 ## Local setup
 
@@ -88,7 +86,7 @@ Copy-Item .env.example .env    # macOS/Linux: cp .env.example .env
 npm run dev
 ```
 
-- Frontend: http://localhost:5174
+- Frontend: http://localhost:5173 (Vite default; `backend/src/app.js` also allows `http://localhost:5174` and `FRONTEND_URL`)
 - Backend health check: http://localhost:5000/api/health
 - The frontend uses `VITE_API_BASE_URL` for Express requests (default `http://localhost:5000/api`).
 - For Supabase Auth, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env`; set the matching `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `backend/.env`. These are public project configuration values, not proof of identity. Never put a Supabase secret/service-role key in the frontend.
@@ -147,13 +145,14 @@ Prisma note: the backend uses Prisma 7's current `prisma-client` generator. It e
 
 ```powershell
 cd backend
-npm test              # Vitest + Supertest health, product API, and authorization tests
+npm test              # Vitest + Supertest (15 files, 229 tests)
 
 cd ..\frontend
-npm run build         # Vite production build
+npm test              # Vitest + React Testing Library (11 files, 44 tests)
+npm run build         # Vite production build (117 modules)
 ```
 
-Frontend unit/component tests are not configured yet; add them only when a concrete slice requires them. Bootstrap backend tests, schema validation, the Express health check and the frontend build/dev-server checks were executed under Node 26.13.1 via `npx node@26`; the system Node remains 22.22.1, so installed-Node-26 sign-off is still outstanding. Clean-install verification uses each application's committed `package-lock.json` with `npm ci`.
+Clean-install verification uses each application's committed `package-lock.json` with `npm ci`. See [`docs/evidence/Testing_Evidence_Log.md`](./docs/evidence/Testing_Evidence_Log.md) for the latest test outputs and known caveats.
 
 ## Expected project layout after Bootstrap
 
@@ -282,7 +281,7 @@ Record slice/FR, owner, acceptance criteria, HITL/AFK mode, AI task reference, i
 
 ## Current status
 
-The Product Catalogue Administration Cycle 1 slice has been implemented in the working tree. Live PostgreSQL persistence, migration execution, approved product seed records, Member 2's Supabase Auth integration, and human acceptance remain to be verified. The project still requires local Node 26 sign-off, second-machine clean-clone verification, and the remaining Cycle 1 feature integrations. Check [`plan.md`](./plan.md) for the current status and order.
+All 20 vertical slices across Cycles 1–5 are implemented in `backend/` and `frontend/`, with 15 Prisma migrations under `backend/prisma/migrations/`. Automated backend tests pass (229/229) and the frontend production build passes (117 modules). Remaining gaps before production/demo sign-off include applying the pending Cycle 4/5 migrations to the shared Supabase database, wiring a live private Supabase Storage bucket in place of `inMemoryImageStorage.js`, updating the two stale link-count/focus assertions in `AdminShell.test.jsx`, and completing end-to-end live browser QA and formal human acceptance. Check [`plan.md`](./plan.md) and [`FINAL_REPORT.md`](./FINAL_REPORT.md) for full details.
 
 ## Official stack references
 
