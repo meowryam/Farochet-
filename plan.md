@@ -159,7 +159,7 @@ Create the cloneable application foundation using ADR-006:
 
 ## 8. Prioritized vertical-slice matrix
 
-All slices are **Not started** at this baseline. Each slice must deliver a small, user-visible capability across the necessary layers; do not build all UI first and APIs later.
+All 20 planned vertical slices across Cycles 1–5 have been implemented in the working tree. Their implementation and verification status is recorded in the relevant cycle sections and the Workflow Evidence Log. Implementation completion does not automatically mean formal human acceptance or live-environment verification. The remaining gaps are recorded in the current project status (Section 18). Each slice must deliver a small, user-visible capability across the necessary layers; do not build all UI first and APIs later.
 
 | Cycle | Member 1 | Member 2 | Member 3 | Member 4 |
 |---|---|---|---|---|
