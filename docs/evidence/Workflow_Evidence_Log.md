@@ -275,6 +275,26 @@ _Add new slice entries below._
 - **Integration status:** Pushed to main as commit 6dd7e1c. Customization and PendingOrderRequest tables not migrated yet (pending the coordinator); real image storage pending.
 - **Evidence link(s):** `docs/evidence/Testing_Evidence_Log.md`; `backend/tests/customization.test.js`; `backend/prisma/schema.prisma`.
 
+#### Bugfix follow-up — customization quantity and request body limit (29 November 2026)
+
+- **Related PRD requirements:** FR-09; follows the C2-M3 Customization Request Submission slice.
+- **Owner:** Member 3 (Wareesha Fatima, 25I-3009).
+- **Branch / Pull Request / merge:** Direct to main (no branches); commit `9551d5e` (`Fix: customization form quantity and request body size (Member 3)`), pushed to `origin/main`.
+- **AI chat/task reference:** Member 3 bugfix follow-up to C2-M3 Customization Request Submission (FR-09).
+- **Changes recorded:**
+  - Added a route-specific 15 MB JSON body limit for `POST /api/customer/customization/requests` so base64 reference images in the JSON request body are accepted; the global JSON parser is unchanged for other routes.
+  - Fixed the customization form to submit `quantity` as a number instead of a string.
+  - Added a backend regression test for a large base64 image request (approximately 1.5 MB reference image).
+  - Added a frontend regression test for numeric quantity submission from the customization form.
+- **Tests/checks actually run:** Reported for this commit: backend `npm test`; frontend `npm test`; frontend `npm run build`; `git diff --check` and `git diff --cached --check` before commit.
+- **Actual results:** Backend `npm test` — 15 test files passed, 229 tests passed. Frontend `npm test` — 10 test files passed and 1 failed; 42 of 44 tests passed. The two failures are in `src/components/layout/AdminShell.test.jsx` (navigation link count: expected 5, received 6; focus: expected Confirmed Orders, received Sales Summary) and are not attributed to Member 3's customization changes. Frontend `npm run build` succeeded; Vite reported a chunk-size warning, which was not a build failure. `git diff --check` and `git diff --cached --check` were clean before commit. Commit `9551d5e` was successfully pushed to `origin/main`.
+- **Not tested / pending:** Browser-based QA and database-dependent QA remain pending/not yet verified. No Supabase migration or live database behavior was tested or claimed by this bugfix. Formal human Accept / Revise / Reject remains pending.
+- **Decision:** Pending; no team Accept / Revise / Reject decision was supplied for this bugfix.
+- **Decision reason:** Only local automated checks, build and whitespace evidence are recorded; browser, database and human acceptance evidence are still outstanding.
+- **Major issue/change:** Narrow request-boundary and form fix; no new Business Logic component, schema change, migration, dependency, or business-rule change was introduced.
+- **Integration status:** Commit `9551d5e` pushed to `origin/main`; live browser/database verification and human acceptance remain pending.
+- **Evidence link(s):** `docs/evidence/Testing_Evidence_Log.md`; `docs/evidence/Group_Contribution_Log.md`; `backend/src/app.js`; `backend/tests/customization.test.js`; `frontend/src/features/customization/CustomizationRequestPage.jsx`; `frontend/src/features/customization/CustomizationRequestPage.test.jsx`.
+
 ### C1-M2 — Product Catalogue Browsing
 
 - **Related PRD requirements:** FR-01; supports FR-02 and FR-03 without changing Standard Catalogue Prices.
