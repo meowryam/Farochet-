@@ -105,7 +105,7 @@ export default function CustomizationRequestPage() {
       const submission = await submitCustomizationRequest({
         ...(productId ? { productId } : {}),
         productType: form.productType,
-        quantity: form.quantity,
+        quantity: Number(form.quantity),
         size: optional(form.size),
         colour: optional(form.colour),
         materials: optional(form.materials),

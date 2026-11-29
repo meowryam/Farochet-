@@ -238,6 +238,28 @@ describe("Customization Request Submission API (FR-09)", () => {
     expect(dataRepository.inquiries[0].message).toBe("");
   });
 
+  it("accepts a request containing an approximately 1.5 MB reference image", async () => {
+    const sizeBytes = Math.round(1.5 * 1024 * 1024);
+    const largeImage = image({
+      name: "large-reference.png",
+      sizeBytes,
+      base64: Buffer.alloc(sizeBytes, 1).toString("base64"),
+    });
+
+    const response = await request(app)
+      .post("/api/customer/customization/requests")
+      .send(validBody({ referenceImages: [largeImage] }))
+      .expect(201);
+
+    expect(response.body.customization.referenceImages).toHaveLength(1);
+    const storedImage = imageStorage.getImage(response.body.customization.referenceImages[0]);
+    expect(storedImage).toMatchObject({
+      name: "large-reference.png",
+      sizeBytes,
+      base64: largeImage.base64,
+    });
+  });
+
   it("keeps a catalogue-based custom request linked to its Product through the Inquiry", async () => {
     const product = { id: randomUUID(), name: "Crochet rose", isArchived: false, basePrice: 1000 };
     dataRepository.products.push(product);

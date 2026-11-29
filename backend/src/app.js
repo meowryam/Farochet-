@@ -119,6 +119,12 @@ export function createApp({
       callback(new Error("Origin not allowed by CORS"));
     },
   }));
+  // Reference images are sent as base64 inside the request body, so this route
+  // needs a larger JSON limit than the global parser below.
+  app.use(
+    "/api/customer/customization/requests",
+    express.json({ limit: "15mb" }),
+  );
   app.use(express.json());
 
   app.use("/api", healthRoutes);
