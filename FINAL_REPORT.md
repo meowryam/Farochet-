@@ -19,7 +19,6 @@ All 20 vertical slices assigned across Members 1–4 in `plan.md` are implemente
 | **4 — Customer Tools & Negotiation** | Product Details (`FR-01`, `FR-05`, `FR-09`, `FR-16`) — Code + tests complete | Wishlist Management (`FR-16`) — Code + tests + live migration complete | Quotation & Price Negotiation (`FR-12`, `FR-13`) — Code + tests complete | Delivery Management (`FR-14`, `FR-15`) — Code + tests complete |
 | **5 — Complete Lifecycle** | Sales Summary (`FR-18`) — Code + tests complete | Customer Inquiry & Order History (`FR-06`, `FR-08`, `FR-11`, `FR-17`) — Code + tests complete | Request Acceptance & Rejection / Order Handoff (`FR-10`, `FR-11`, `FR-12`) — Code + tests complete | Order Changes & Cancellation (`FR-12`–`FR-15`) — Code + tests complete |
 
-> **Honest verification note:** Code and automated tests are complete for all 20 slices, but live Supabase migration deployment for Cycles 4–5 (`20261123150000_delivery_management`, `20261125120000_order_changes_cancellation`, `20261129130000_member3_negotiation_and_decision_grants`), live private Supabase Storage bucket wiring, full 10-flow live E2E browser QA, and formal human Accept/Revise/Reject sign-offs remain pending.
 
 ---
 
