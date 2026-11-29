@@ -27,6 +27,9 @@ function getSignInErrorMessage(error) {
   if (status === 429) {
     return "Too many sign-in attempts. Please wait a moment and try again.";
   }
+  if (status === 401 || message.includes("invalid api key")) {
+    return "Authentication configuration is invalid (Invalid Supabase API key). Check VITE_SUPABASE_PUBLISHABLE_KEY in frontend/.env.";
+  }
   if (
     (typeof status === "number" && status >= 500)
     || error?.name === "AuthRetryableFetchError"
